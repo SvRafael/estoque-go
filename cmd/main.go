@@ -2,24 +2,35 @@ package main
 
 import (
 	"estoque/internal/models"
+	"estoque/internal/services"
 	"fmt"
 )
 
 func main() {
-	item1 := models.Item{
-		ID:       1,
-		Name:     "Primeiro Produto",
-		Quantity: 10,
-		Price:    19.99,
+	estoque := services.NewEstoque()
+	itens := []models.Item{
+		{ID: 1, Name: "Fone", Quantity: 5, Price: 100},
+		{ID: 2, Name: "Mouse", Quantity: 2, Price: 80},
+		{ID: 3, Name: "Monitor", Quantity: 5, Price: 350},
 	}
 
-	item2 := models.Item{
-		ID:       2,
-		Name:     "Segundo Produto",
-		Quantity: 11,
-		Price:    12.99,
+	for _, item := range itens {
+		err := estoque.AddItem(item, "Rafael")
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
 	}
 
-	fmt.Println(item1.Info())
-	fmt.Println(item2.Info())
+	for _, item := range estoque.ListItems() {
+		fmt.Printf("\nID: %d | Item: %s | Quantidade: %d | Preço: %2.f", item.ID, item.Name, item.Quantity, item.Price)
+	}
+
+	fmt.Println("\nValor total do estoque: R$", estoque.CalculateTotalCost())
+
+	// logs := estoque.ViewAuditLog()
+
+	// for _, log := range logs {
+	// 	fmt.Printf("\n[%s] Açao: %s - Usuário: %s - Item ID: %d - Quantidade: %d - Motivo: %s", log.Timestamp.Format("01/02 15:04:05"), log.Action, log.User, log.ItemID, log.Quantity, log.Reason)
+	// }
 }
