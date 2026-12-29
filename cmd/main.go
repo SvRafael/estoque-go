@@ -33,4 +33,12 @@ func main() {
 	// for _, log := range logs {
 	// 	fmt.Printf("\n[%s] Açao: %s - Usuário: %s - Item ID: %d - Quantidade: %d - Motivo: %s", log.Timestamp.Format("01/02 15:04:05"), log.Action, log.User, log.ItemID, log.Quantity, log.Reason)
 	// }
+
+	itemBy, err := services.FindBy(itens, func(item models.Item) bool {
+		return item.Quantity == 5
+	})
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println("Item encontrado: ", itemBy)
 }
