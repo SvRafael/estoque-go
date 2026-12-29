@@ -34,11 +34,25 @@ func main() {
 	// 	fmt.Printf("\n[%s] Açao: %s - Usuário: %s - Item ID: %d - Quantidade: %d - Motivo: %s", log.Timestamp.Format("01/02 15:04:05"), log.Action, log.User, log.ItemID, log.Quantity, log.Reason)
 	// }
 
-	itemBy, err := services.FindBy(itens, func(item models.Item) bool {
-		return item.Quantity == 5
-	})
-	if err != nil {
-		fmt.Println(err)
+	// itemBy, err := services.FindBy(itens, func(item models.Item) bool {
+	// 	return item.Quantity > 1 && item.Quantity < 5
+	// })
+	// if err != nil {
+	// 	fmt.Println(err)
+	// }
+	// fmt.Println("Item encontrado: ", itemBy)
+
+	alura := services.Fornecedor{
+		CNPJ:    "123456",
+		Contato: "11997876545",
+		Cidade:  "Gururu",
 	}
-	fmt.Println("Item encontrado: ", itemBy)
+
+	fmt.Println(alura.GetInfo())
+
+	if alura.VerificarDisponibilidade(10, 15) {
+		fmt.Println("Possui disponibilidade")
+	} else {
+		fmt.Println("Nao possui disponibilidade")
+	}
 }
